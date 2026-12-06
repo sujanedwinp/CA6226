@@ -1,6 +1,7 @@
+package extra;
 import java.util.Scanner;
 
-public class PlayfairCipher {
+public class Playfair_old {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         String upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
