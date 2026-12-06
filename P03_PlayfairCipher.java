@@ -1,8 +1,7 @@
 import java.util.Scanner;
 public class P03_PlayfairCipher {
     static char playfairMatrix[][]= new char[5][5];
-    static char alphaKey[]={'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-
+    static String alpha="ABCDEFGHIKLMNOPQRSTUVWXYZ";
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
         System.out.println("Enter Keyword:");
@@ -25,21 +24,15 @@ public class P03_PlayfairCipher {
 
     static void createPlayfairMatrix(String key){
         int pos = 0;
-        for (int i = 0; i < key.length(); i++) {
-            char kChar=key.charAt(i);
+        String both=key+alpha;
+        for (int i = 0; i < both.length(); i++) {
+            char kChar=both.charAt(i);
             if (kChar=='I' || kChar=='J'){
                 kChar='I';
             }
 
             if (getIndexChar(kChar)[0] == -1 && pos < 25) {
                 playfairMatrix[pos / 5][pos % 5] = kChar;
-                pos++;
-            }
-        }
-
-        for (char c : alphaKey) {
-            if (getIndexChar(c)[0] == -1 && pos < 25) {
-                playfairMatrix[pos / 5][pos % 5] = c;
                 pos++;
             }
         }
@@ -87,17 +80,17 @@ public class P03_PlayfairCipher {
     static String cryptMes(char mess[][], int move){
         String cryptString="";
         for(char set[]:mess){
-            int index1[]=getIndexChar(set[0]);
-            int index2[]=getIndexChar(set[1]);
-            if(index1[0]!=index2[0] && index1[1]!=index2[1]){
-                cryptString+=playfairMatrix[index1[0]][index2[1]];
-                cryptString+=playfairMatrix[index2[0]][index1[1]];
-            } else if (index1[0] == index2[0]) {
-                cryptString += playfairMatrix[index1[0]][(index1[1] + move + 5) % 5];
-                cryptString += playfairMatrix[index2[0]][(index2[1] + move + 5) % 5];
+            int a[]=getIndexChar(set[0]);
+            int b[]=getIndexChar(set[1]);
+            if(a[0]!=b[0] && a[1]!=b[1]){
+                cryptString+=playfairMatrix[a[0]][b[1]];
+                cryptString+=playfairMatrix[b[0]][a[1]];
+            } else if (a[0] == b[0]) {
+                cryptString += playfairMatrix[a[0]][(a[1] + move + 5) % 5];
+                cryptString += playfairMatrix[b[0]][(b[1] + move + 5) % 5];
             } else {
-                cryptString += playfairMatrix[(index1[0] + move + 5) % 5][index1[1]];
-                cryptString += playfairMatrix[(index2[0] + move + 5) % 5][index2[1]];
+                cryptString += playfairMatrix[(a[0] + move + 5) % 5][a[1]];
+                cryptString += playfairMatrix[(b[0] + move + 5) % 5][b[1]];
             }
         }
 
