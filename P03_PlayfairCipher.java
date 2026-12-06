@@ -4,9 +4,9 @@ public class P03_PlayfairCipher {
     static String alpha="ABCDEFGHIKLMNOPQRSTUVWXYZ";
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        System.out.println("Enter Keyword:");
+        System.out.println("Enter Keyword (A-Z):");
         String key=in.next();
-        System.out.println("Enter Plaintext");
+        System.out.println("Enter Plaintext (A-Z)");
         String mess=in.next();
         System.out.println("Enter Dummy char that is not there in plaintext:");
         char fill=in.next().charAt(0);
