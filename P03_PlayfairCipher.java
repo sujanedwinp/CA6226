@@ -1,19 +1,19 @@
 import java.util.Scanner;
 public class P03_PlayfairCipher {
-    static char playfairMatrix[][]= new char[5][5];
+    static char pfMat[][]= new char[5][5];
     static String alpha="ABCDEFGHIKLMNOPQRSTUVWXYZ";
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
         System.out.println("Enter Keyword (A-Z):");
-        String key=in.next();
+        String key=in.next().replace("J", "I");
         System.out.println("Enter Plaintext (A-Z)");
-        String mess=in.next();
+        String mess=in.next().replace("J", "I");
         System.out.println("Enter Dummy char that is not there in plaintext:");
         char fill=in.next().charAt(0);
 
         createPlayfairMatrix(key);
         System.out.println("Matrix:");
-        printMatrix(playfairMatrix);
+        printMatrix(pfMat);
 
         String eMess=cryptMes(prepString(mess, fill), 1);
         String dMess=cryptMes(prepString(eMess, fill), -1);
@@ -29,12 +29,9 @@ public class P03_PlayfairCipher {
         String both=key+alpha;
         for (int i = 0; i < both.length(); i++) {
             char kChar=both.charAt(i);
-            if (kChar=='I' || kChar=='J'){
-                kChar='I';
-            }
 
             if (getIndexChar(kChar)[0] == -1 && pos < 25) {
-                playfairMatrix[pos / 5][pos % 5] = kChar;
+                pfMat[pos / 5][pos % 5] = kChar;
                 pos++;
             }
         }
@@ -42,7 +39,7 @@ public class P03_PlayfairCipher {
 
     static int[] getIndexChar(char c){
         for(int pos=0; pos<25; pos+=1){
-            if (playfairMatrix[pos / 5][pos % 5]==c){
+            if (pfMat[pos / 5][pos % 5]==c){
                 return new int[]{pos / 5, pos % 5};
             }
         }
@@ -51,34 +48,28 @@ public class P03_PlayfairCipher {
     }
 
     static void printMatrix(char[][] mat) {
-    for (int row = 0; row < mat.length; row++) {
-        for (int col = 0; col < mat[row].length; col++) {
-            System.out.print(mat[row][col] + " ");
+        for (int row = 0; row < mat.length; row++) {
+            for (int col = 0; col < mat[row].length; col++) {
+                System.out.print(mat[row][col] + " ");
+            }
+            System.out.println();
         }
-        System.out.println();
-    }
-}
+    }   
 
     static char[][] prepString(String str, char fill) {
         String newStr="";
         for (int i = 0; i < str.length(); i++) {
             char ch = str.charAt(i);
-            if(ch=='J'){
-                ch='I';
-            }
             if(i==str.length()-1){
                 newStr += ch;
                 newStr += fill;
-            }  else {
-                char next = (str.charAt(i + 1) == 'J') ? 'I' : str.charAt(i + 1);
-                if (ch == next) {
-                    newStr += ch;
-                    newStr += fill;
-                } else {
-                    newStr += ch;
-                    newStr += next;
-                    i += 1;
-                }
+            } else if (ch == str.charAt(i + 1)) {
+                newStr += ch;
+                newStr += fill;
+            } else {
+                newStr += ch;
+                newStr += str.charAt(i + 1);
+                i += 1;
             }
         }
 
@@ -90,23 +81,23 @@ public class P03_PlayfairCipher {
     }
 
     static String cryptMes(char mess[][], int move){
-        String cryptString="";
+        String cryptStr="";
         for(char set[]:mess){
             int a[]=getIndexChar(set[0]);
             int b[]=getIndexChar(set[1]);
             if(a[0]!=b[0] && a[1]!=b[1]){
-                cryptString+=playfairMatrix[a[0]][b[1]];
-                cryptString+=playfairMatrix[b[0]][a[1]];
+                cryptStr+=pfMat[a[0]][b[1]];
+                cryptStr+=pfMat[b[0]][a[1]];
             } else if (a[0] == b[0]) {
-                cryptString += playfairMatrix[a[0]][(a[1] + move + 5) % 5];
-                cryptString += playfairMatrix[b[0]][(b[1] + move + 5) % 5];
+                cryptStr += pfMat[a[0]][(a[1] + move + 5) % 5];
+                cryptStr += pfMat[b[0]][(b[1] + move + 5) % 5];
             } else {
-                cryptString += playfairMatrix[(a[0] + move + 5) % 5][a[1]];
-                cryptString += playfairMatrix[(b[0] + move + 5) % 5][b[1]];
+                cryptStr += pfMat[(a[0] + move + 5) % 5][a[1]];
+                cryptStr += pfMat[(b[0] + move + 5) % 5][b[1]];
             }
         }
 
-        return cryptString;
+        return cryptStr;
     }
 
 }
