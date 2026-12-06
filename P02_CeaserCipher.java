@@ -1,4 +1,4 @@
-public class CeaserCipher {
+public class P02_CeaserCipher {
     static char CIPHERINDEX[]="ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
     public static void main(String args[]){
         String str= "PLAIN";
