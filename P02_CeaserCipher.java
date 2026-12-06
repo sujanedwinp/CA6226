@@ -1,5 +1,5 @@
 public class P02_CeaserCipher {
-    static char CIPHERINDEX[]="ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
+    static char CIPHERINDEX[]={'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
     public static void main(String args[]){
         String str= "PLAIN";
         String cText = "";
@@ -7,17 +7,19 @@ public class P02_CeaserCipher {
         int key = 4;
         int index = -1;
         int shift=-1;
-        for (char c : str.toCharArray()) {
-            index=getIndexOf(c);
+
+        for (int i=0; i<str.length(); i++) {
+            index=getIndexOf(str.charAt(i));
             shift = (index+key) % 26;
             cText+=CIPHERINDEX[shift];
         }
 
-        for (char c : cText.toCharArray()) {
-            index=getIndexOf(c);
+        for (int i=0; i<str.length(); i++) {
+            index=getIndexOf(str.charAt(i));
             shift = ((index - key) % 26 + 26) % 26;
             dText+=CIPHERINDEX[shift];            
         }
+
         System.out.println("Encrypted Cipher: " + cText);
         System.out.println("Decrypted Text: " + dText);
     }
