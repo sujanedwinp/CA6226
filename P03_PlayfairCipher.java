@@ -20,6 +20,8 @@ public class P03_PlayfairCipher {
         
         System.out.println("\nEncrypted Message: "+eMess);
         System.out.println(("\nDecrypted Message: "+dMess));
+        
+        in.close();
     }
 
     static void createPlayfairMatrix(String key){
@@ -58,16 +60,26 @@ public class P03_PlayfairCipher {
 }
 
     static char[][] prepString(String str, char fill) {
-        String newStr=""+str.charAt(0);
-        for (int i = 1; i < str.length(); i++) {
-            if(str.charAt(i-1)==str.charAt(i)){
-                newStr+=fill;
+        String newStr="";
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if(ch=='J'){
+                ch='I';
             }
-            newStr+=str.charAt(i);
-        }
-
-        if(newStr.length()%2!=0){
-            newStr+=fill;
+            if(i==str.length()-1){
+                newStr += ch;
+                newStr += fill;
+            }  else {
+                char next = (str.charAt(i + 1) == 'J') ? 'I' : str.charAt(i + 1);
+                if (ch == next) {
+                    newStr += ch;
+                    newStr += fill;
+                } else {
+                    newStr += ch;
+                    newStr += next;
+                    i += 1;
+                }
+            }
         }
 
         char messMat[][]=new char[newStr.length()/2][2];
