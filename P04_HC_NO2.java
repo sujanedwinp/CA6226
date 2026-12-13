@@ -1,13 +1,18 @@
+import java.util.Scanner;
+
 public class P04_HC_NO2 {
     static char CIPHERINDEX[]={'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
     public static void main(String args[]){
-        String strKey="GYBNQKURP";
-        if(strKey.length()!=9 || !strKey.matches("[A-Z]+")){
+        Scanner in = new Scanner(System.in);
+        System.out.println("Enter Plaintext [A-Z]");
+        String pText=in.next();
+        System.out.println("Enter Key [A-Z]");
+        String strKey=in.next();
+        if(strKey.length()!=9){
             System.out.println("Invalid key");
             System.exit(-1);
         }
         int strKeySize=3;
-        String pText="BATBAT";
         while (pText.length() % strKeySize != 0) pText += 'X';
 
         int keyMat[][]=getCharArray(strKey, strKeySize, 0);
@@ -36,6 +41,7 @@ public class P04_HC_NO2 {
         printTextMat(dMat);
 
         System.out.println();
+        in.close();
     }
 
     static int[][] getCharArray(String s, int size, int row){

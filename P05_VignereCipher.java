@@ -16,6 +16,7 @@ public class P05_VignereCipher {
         String dText=crypt(cText, compareKey, false);
         System.out.println("Encrypted: "+ cText);
         System.out.println(("Decrypted: "+ dText));
+        in.close();
     }
 
     static String crypt(String ptext, String compareKey, boolean type){
