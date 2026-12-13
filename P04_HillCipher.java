@@ -1,5 +1,5 @@
 public class P04_HillCipher {
-    static char CIPHERINDEX[]={'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+    static String CIPIN="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     public static void main(String args[]){
         String strKey="GYBNQKURP";
         if(strKey.length()!=4 && strKey.length()!=9){
@@ -55,7 +55,7 @@ public class P04_HillCipher {
 
     static int getIndexOf(char c){
         for(int i=0; i<=25; i++){
-            if (c == CIPHERINDEX[i]){
+            if (c == CIPIN.charAt(i)){
                 return i;
             }
         }
@@ -66,7 +66,7 @@ public class P04_HillCipher {
         System.out.println(text);
         for (int i = 0; i < mat.length; i++) {
             for (int j = 0; j < mat[i].length; j++) {
-                System.out.print(((type)?CIPHERINDEX[mat[i][j]]+" ":mat[i][j]+" "));
+                System.out.print(((type)?CIPIN.charAt(mat[i][j])+" ":mat[i][j]+" "));
             }
             System.out.println();
         }
@@ -162,10 +162,9 @@ public class P04_HillCipher {
     static void printTextMat(int mat[][]){
         for (int i = 0; i < mat[0].length; i++) {
             for (int j = 0; j < mat.length; j++) {
-                char ch= CIPHERINDEX[mat[j][i]];
+                char ch = CIPIN.charAt(mat[j][i]);
                 System.out.print(ch);
             }
         }
     }
-
 }
