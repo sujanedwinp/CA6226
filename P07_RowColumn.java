@@ -21,7 +21,7 @@ public class P07_RowColumn {
 
         fillMat(sen);
         rcMAT = transpose(rcMAT);
-        sortMat(key);
+        sortMat(key, null);
 
         String cipher = getText(rcMAT);
 
@@ -58,7 +58,7 @@ public class P07_RowColumn {
         return temp;
     }
 
-    static void sortMat(int key[]) {
+    static void sortMat(int key[], int order[]) {
         for (int i = 0; i < key.length - 1; i++) {
             for (int j = 0; j < key.length - i - 1; j++) {
                 if (key[j] > key[j + 1]) {
@@ -66,9 +66,15 @@ public class P07_RowColumn {
                     key[j] = key[j + 1];
                     key[j + 1] = t;
 
-                    char temp[] = rcMAT[j];
-                    rcMAT[j] = rcMAT[j + 1];
-                    rcMAT[j + 1] = temp;
+                    if (order == null) {
+                        char temp[] = rcMAT[j];
+                        rcMAT[j] = rcMAT[j + 1];
+                        rcMAT[j + 1] = temp;
+                    } else {
+                        t = order[j];
+                        order[j] = order[j + 1];
+                        order[j + 1] = t;
+                    }
                 }
             }
         }
@@ -77,25 +83,9 @@ public class P07_RowColumn {
     static void restoreMat(int key[]) {
         int order[] = {0, 1, 2, 3, 4};
 
-        for (int i = 0, end = key.length - 1; end > 0;) {
-            if (key[i] > key[i + 1]) {
-                int t = key[i];
-                key[i] = key[i + 1];
-                key[i + 1] = t;
-
-                t = order[i];
-                order[i] = order[i + 1];
-                order[i + 1] = t;
-            }
-
-            if (++i == end) {
-                i = 0;
-                end--;
-            }
-        }
+        sortMat(key, order);
 
         char temp[][] = new char[rcMAT.length][rcMAT[0].length];
-
         for (int i = 0; i < rcMAT.length; i++) {
             temp[order[i]] = rcMAT[i];
         }
@@ -111,11 +101,5 @@ public class P07_RowColumn {
         }
 
         return text;
-    }
-
-    static void printMat(char mat[][]) {
-        for (int i = 0; i < mat.length; i++) {
-            System.out.println(mat[i]);
-        }
     }
 }
