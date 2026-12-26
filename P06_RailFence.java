@@ -4,7 +4,8 @@ public class P06_RailFence {
     static char railMat[][];
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        System.out.println("Enter Plaintext:");
+        System.out.println("\nRail Fence Cipher");
+        System.out.println("\nEnter Plaintext:");
         String sen = in.nextLine();
         System.out.println("Enter Depth (>3):");
         int depth = in.nextInt();

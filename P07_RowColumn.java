@@ -25,13 +25,13 @@ public class P07_RowColumn {
         rcMAT = new char[rows][key.length];
 
         fillMat(sen);
-        printMat("\n\nEncrypt Matrix", rcMAT, key);
+        printMat("\nEncrypt Matrix", rcMAT, key);
         rcMAT = transpose(rcMAT);
         sortMat(key, null);
 
         String cipher = getText(rcMAT);
 
-        System.out.println("\n\nEncrypted: " + cipher);
+        System.out.println("\nEncrypted: " + cipher);
 
         // DECRYPTION
 
@@ -40,11 +40,13 @@ public class P07_RowColumn {
         fillMat(cipher);
         restoreMat(dKey);
         rcMAT = transpose(rcMAT);
-        printMat("\n\nDecrypted Matrix", rcMAT, dKey);
+        printMat("\nDecrypted Matrix", rcMAT, dKey);
 
         String plain = getText(rcMAT);
 
-        System.out.println("\n\nDecrypted: " + plain);
+        System.out.println("\nDecrypted: " + plain);
+
+        in.close();
     }
 
     static void fillMat(String sen) {
