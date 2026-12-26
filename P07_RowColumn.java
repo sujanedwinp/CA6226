@@ -1,17 +1,22 @@
-// NOT WORKING
-
-
-// NOT WORKING
-
-
-// NOT WORKING
+import java.util.Scanner;
 
 public class P07_RowColumn {
     static char rcMAT[][];
 
     public static void main(String[] args) {
-        String sen = "KILLCORONAVIRUSATTWELVEAMTOMMORROW";
-        int key[] = {3, 1, 26, 17, 8};
+        Scanner in = new Scanner(System.in);
+        // String sen = "KILLCORONAVIRUSATTWELVEAMTOMMORROW";
+        System.out.println("Enter sentence without spaces.");
+        String sen = in.next();
+
+        System.out.println("Enter number of complex keys");
+        int size=in.nextInt();
+        System.out.println("Enter Keys of only positives numbers, one by one:");
+        // int key[] = {3, 1, 26, 17, 8};
+        int key[]=new int[size];
+        for (int i = 0; i < size; i++) {
+            key[i]=in.nextInt();
+        }
         int dKey[] = key.clone();
 
         int rows = (sen.length() + key.length - 1) / key.length;
@@ -20,12 +25,13 @@ public class P07_RowColumn {
         rcMAT = new char[rows][key.length];
 
         fillMat(sen);
+        printMat("\n\nEncrypt Matrix", rcMAT, key);
         rcMAT = transpose(rcMAT);
         sortMat(key, null);
 
         String cipher = getText(rcMAT);
 
-        System.out.println("Encrypted: " + cipher);
+        System.out.println("\n\nEncrypted: " + cipher);
 
         // DECRYPTION
 
@@ -34,10 +40,11 @@ public class P07_RowColumn {
         fillMat(cipher);
         restoreMat(dKey);
         rcMAT = transpose(rcMAT);
+        printMat("\n\nDecrypted Matrix", rcMAT, dKey);
 
         String plain = getText(rcMAT);
 
-        System.out.println("Decrypted: " + plain);
+        System.out.println("\n\nDecrypted: " + plain);
     }
 
     static void fillMat(String sen) {
@@ -81,7 +88,11 @@ public class P07_RowColumn {
     }
 
     static void restoreMat(int key[]) {
-        int order[] = {0, 1, 2, 3, 4};
+        int order[] = new int[key.length];
+
+    for (int i = 0; i < key.length; i++) {
+        order[i] = i;
+    }
 
         sortMat(key, order);
 
@@ -101,5 +112,25 @@ public class P07_RowColumn {
         }
 
         return text;
+    }
+
+    static void printMat(char mat[][]) {
+        for (int i = 0; i < mat.length; i++) {
+            System.out.println(mat[i]);
+        }
+    }
+
+    static void printMat(String sen, char mat[][], int key[]){
+        System.out.println(sen);
+        for (int i : key) {
+            System.out.print(i+ " |");
+        }
+        System.out.println();
+        for (char chs[] : mat) {
+            for (char ch : chs) {
+                System.out.print(ch+ " |");
+            }
+            System.out.println();
+        }
     }
 }

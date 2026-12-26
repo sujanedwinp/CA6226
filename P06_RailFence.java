@@ -8,6 +8,10 @@ public class P06_RailFence {
         String sen = in.nextLine();
         System.out.println("Enter Depth (>3):");
         int depth = in.nextInt();
+        if(depth<3){
+            System.err.println("Invalid depth");
+            System.exit(-1);
+        }
         in.close();
 
         railMat = new char[depth][sen.length()];
@@ -39,7 +43,7 @@ public class P06_RailFence {
     static void printMat(char mat[][]){
         for (int row = 0; row < mat.length; row++) {
             for (int col = 0; col < mat[row].length; col++) {
-                System.out.print((mat[row][col] == '\0' ? ' ' : mat[row][col]) + " ");
+                System.out.print((mat[row][col] == '\0' ? ' ' : mat[row][col]) + " | ");
             }
             System.out.println();
         }
