@@ -13,19 +13,19 @@ public class P02_CeaserCipher {
         int index = -1;
         int shift=-1;
 
-        for (int i=0; i<str.length(); i++) {
-            index=getIndexOf(str.charAt(i));
-            shift = (index+key) % 26;
-            cText+=CIPIN.charAt(shift);
-        }
+        // for (int i=0; i<str.length(); i++) {
+        //     index=getIndexOf(str.charAt(i));
+        //     shift = (index+key) % 26;
+        //     cText+=CIPIN.charAt(shift);
+        // }
 
-        for (int i=0; i<cText.length(); i++) {
-            index=getIndexOf(cText.charAt(i));
+        for (int i=0; i<sText.length(); i++) {
+            index=getIndexOf(str.charAt(i));
             shift = ((index - key) % 26 + 26) % 26;
             dText+=CIPIN.charAt(shift);            
         }
 
-        System.out.println("Encrypted Cipher: " + cText);
+        // System.out.println("Encrypted Cipher: " + cText);
         System.out.println("Decrypted Text: " + dText);
 
         in.close();
